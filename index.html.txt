@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workshop Registration & Confirmation App</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    margin: 0;
+    padding: 20px;
+}
+
+.container{
+    max-width: 500px;
+    margin: auto;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px gray;
+}
+
+h1{
+    text-align: center;
+    color: #333;
+}
+
+input{
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+}
+
+button{
+    width: 100%;
+    padding: 10px;
+    background: green;
+    color: white;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover{
+    background: darkgreen;
+}
+
+#message{
+    margin-top: 15px;
+    font-weight: bold;
+    text-align: center;
+}
+
+ul{
+    list-style: none;
+    padding: 0;
+}
+
+li{
+    background: #e8e8e8;
+    margin: 5px 0;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+h2{
+    text-align: center;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Workshop Registration</h1>
+
+    <!-- Registration Form -->
+    <input
+        type="text"
+        id="name"
+        placeholder="Enter Name">
+
+    <input
+        type="email"
+        id="email"
+        placeholder="Enter Email">
+
+    <button onclick="registerParticipant()">
+        Register
+    </button>
+
+    <!-- Confirmation Message -->
+    <p id="message"></p>
+
+    <!-- Participant List -->
+    <h2>Participant List</h2>
+    <ul id="participantList"></ul>
+
+</div>
+
+<script>
+// Store Participant List
+let participants = [];
+
+// Registration Function
+function registerParticipant() {
+
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+
+    let message = document.getElementById("message");
+
+    if(name === "" || email === ""){
+        message.style.color = "red";
+        message.innerText = "Please fill all fields!";
+        return;
+    }
+
+    // Prevent Duplicate Entries
+    let duplicate = participants.find(
+        participant => participant.email.toLowerCase() === email.toLowerCase()
+    );
+
+    if(duplicate){
+        message.style.color = "red";
+        message.innerText = "Participant already registered!";
+        return;
+    }
+
+    participants.push({
+        name: name,
+        email: email
+    });
+
+    // Confirmation Message
+    message.style.color = "green";
+    message.innerText = "Registration Successful! Confirmation Sent.";
+
+    displayParticipants();
+
+    document.getElementById("name").value = "";
+    document.getElementById("email").value = "";
+}
+
+// Display Participant List
+function displayParticipants(){
+
+    let list = document.getElementById("participantList");
+
+    list.innerHTML = "";
+
+    participants.forEach((participant) => {
+
+        let li = document.createElement("li");
+
+        li.innerText =
+            participant.name + " (" + participant.email + ")";
+
+        list.appendChild(li);
+    });
+}
+</script>
+
+</body>
+</html>
